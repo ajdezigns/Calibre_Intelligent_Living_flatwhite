@@ -213,7 +213,7 @@ h2 { font-size: 20px; letter-spacing: -.022em; font-weight: 650; margin: 0; }
     0 22px 60px -16px var(--glow), 0 6px 22px -10px var(--glow);
 }
 .light-tile.on::after {
-  background: radial-gradient(160px circle at 41px 41px, rgba(255, 196, 110, .9), transparent 70%), radial-gradient(360px circle at var(--px, 20%) var(--py, -30%), var(--spec) 0%, transparent 60%);
+  background: radial-gradient(160px circle at 41px 41px, rgba(214, 184, 124, .9), transparent 70%), radial-gradient(360px circle at var(--px, 20%) var(--py, -30%), var(--spec) 0%, transparent 60%);
 }
 .light-tile.on .device-state { color: var(--fg); }
 
@@ -234,11 +234,11 @@ h2 { font-size: 20px; letter-spacing: -.022em; font-weight: 650; margin: 0; }
 .climate-target-readout { display: grid; justify-items: center; }
 .climate-target-label { font-size: 11px; color: var(--muted); }
 .climate-target-value { font-size: 28px; font-weight: 650; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-/* Warm while heating, cool blue while cooling; Auto keeps the light tile's amber. */
+/* Calibre gold while heating, cool blue while cooling; Auto keeps the light tile's gold. */
 .climate-tile.on.mode-cool { --active: #0a84ff; --active-fg: #fff; --glow: rgba(10, 132, 255, .45); background: linear-gradient(165deg, rgba(100, 180, 255, .45) 0%, rgba(100, 180, 255, .1) 58%, transparent 100%), var(--glass-strong); }
 .dark .climate-tile.on.mode-cool { background: linear-gradient(165deg, rgba(64, 156, 255, .32) 0%, rgba(64, 156, 255, .08) 58%, transparent 100%), var(--glass-strong); }
 .climate-tile.on.mode-cool::after { background: radial-gradient(160px circle at 41px 41px, rgba(110, 185, 255, .85), transparent 70%), radial-gradient(360px circle at var(--px, 20%) var(--py, -30%), var(--spec) 0%, transparent 60%); }
-.climate-tile.on.mode-heat { --active: #ff7a1a; --active-fg: #fff; --glow: rgba(255, 122, 26, .45); }
+.climate-tile.on.mode-heat { --active: #C5A059; --active-fg: #0B1526; --glow: rgba(197, 160, 89, .45); }
 
 /* ---------- Glances, empty, errors ---------- */
 .glances { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
