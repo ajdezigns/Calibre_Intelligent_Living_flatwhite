@@ -5,34 +5,34 @@
  */
 
 .light, .glass.light, .signature.light {
-  --fg: #12161d;
-  --muted: #434b58;
-  --glass: rgba(255, 255, 255, .46);
-  --glass-strong: rgba(255, 255, 255, .7);
-  --well: rgba(255, 255, 255, .42);
-  --well-hover: rgba(255, 255, 255, .62);
-  --raised: rgba(255, 255, 255, .86);
+  --fg: #0B1526;
+  --muted: #3D4A60;
+  --glass: rgba(255, 252, 245, .5);
+  --glass-strong: rgba(255, 252, 245, .74);
+  --well: rgba(255, 252, 245, .45);
+  --well-hover: rgba(255, 252, 245, .65);
+  --raised: rgba(255, 251, 242, .9);
   --rim: rgba(255, 255, 255, .95);
   --rim-soft: rgba(255, 255, 255, .5);
   --rim-low: rgba(255, 255, 255, .2);
-  --drop: rgba(70, 20, 10, .32);
-  --contact: rgba(60, 20, 10, .16);
+  --drop: rgba(11, 21, 38, .28);
+  --contact: rgba(11, 21, 38, .14);
   --thick: rgba(255, 255, 255, .16);
   --spec: rgba(255, 255, 255, .42);
   --sheen: rgba(255, 255, 255, .18);
   --bevel-hi: rgba(255, 255, 255, .95);
-  --bevel-lo: rgba(40, 30, 20, .1);
+  --bevel-lo: rgba(11, 21, 38, .1);
   --reflect: rgba(255, 255, 255, .22);
   --border: rgba(255, 255, 255, .55);
   --panel: var(--glass);
-  --track: rgba(20, 26, 36, .1);
+  --track: rgba(11, 21, 38, .1);
   --slider: #ffffff;
-  --active: #ffb648;
-  --active-fg: #2b1a02;
-  --glow: rgba(255, 170, 60, .55);
-  --primary: #12161d;
+  --active: #C5A059;
+  --active-fg: #0B1526;
+  --glow: rgba(197, 160, 89, .5);
+  --primary: #0B1526;
   --primary-fg: #ffffff;
-  --focus: #0a6cdf;
+  --focus: #9C7A3C;
   --ok: #1f7a3d;
   --warn: #a3321f;
   --water: #2f7fe0;
@@ -47,34 +47,34 @@
 }
 
 .dark, .glass.dark, .signature.dark {
-  --fg: #faf3ec;
-  --muted: rgba(240, 226, 212, .72);
-  --glass: rgba(40, 29, 23, .5);
-  --glass-strong: rgba(66, 50, 41, .66);
-  --well: rgba(255, 238, 220, .09);
-  --well-hover: rgba(255, 238, 220, .16);
-  --raised: rgba(255, 236, 216, .2);
-  --rim: rgba(255, 255, 255, .42);
-  --rim-soft: rgba(255, 255, 255, .2);
-  --rim-low: rgba(255, 255, 255, .09);
-  --drop: rgba(0, 0, 0, .55);
-  --contact: rgba(0, 0, 0, .4);
+  --fg: #EAE4D9;
+  --muted: rgba(154, 163, 181, .95);
+  --glass: rgba(19, 33, 58, .52);
+  --glass-strong: rgba(26, 42, 70, .72);
+  --well: rgba(234, 228, 217, .07);
+  --well-hover: rgba(234, 228, 217, .13);
+  --raised: rgba(197, 160, 89, .2);
+  --rim: rgba(232, 214, 176, .4);
+  --rim-soft: rgba(232, 214, 176, .18);
+  --rim-low: rgba(234, 228, 217, .09);
+  --drop: rgba(2, 6, 14, .6);
+  --contact: rgba(2, 6, 14, .45);
   --thick: rgba(255, 255, 255, .05);
   --spec: rgba(255, 255, 255, .13);
   --sheen: rgba(255, 255, 255, .05);
   --bevel-hi: rgba(255, 255, 255, .38);
-  --bevel-lo: rgba(0, 0, 0, .35);
+  --bevel-lo: rgba(2, 6, 14, .4);
   --reflect: rgba(255, 255, 255, .1);
   --border: rgba(255, 255, 255, .14);
   --panel: var(--glass);
-  --track: rgba(255, 236, 216, .13);
+  --track: rgba(234, 228, 217, .12);
   --slider: rgba(255, 255, 255, .92);
-  --active: #ffbf5e;
-  --active-fg: #2b1a02;
-  --glow: rgba(255, 176, 70, .45);
-  --primary: #faf3ec;
-  --primary-fg: #24170f;
-  --focus: #7cb6ff;
+  --active: #C5A059;
+  --active-fg: #0B1526;
+  --glow: rgba(197, 160, 89, .45);
+  --primary: #EAE4D9;
+  --primary-fg: #0B1526;
+  --focus: #C5A059;
   --ok: #7fd39a;
   --warn: #ffab98;
   --water: #7ab6ff;
@@ -84,7 +84,7 @@
   --success: #7fd39a;
   --warning: #f1c56f;
   --danger: #ffab98;
-  --wheel: #0f1216;
+  --wheel: #0B1526;
   --shadow: rgba(0, 0, 0, .45);
 }
 
@@ -211,10 +211,10 @@ h2 { letter-spacing: -.022em; }
  * Increase contrast: near-solid panels, darker secondary text and a defined edge. */
 @media (prefers-reduced-transparency: reduce) {
   .light, .glass.light, .signature.light { --glass: rgba(246, 242, 237, .97); --glass-strong: rgba(250, 247, 243, .98); --well: rgba(20, 26, 36, .05); }
-  .dark, .glass.dark, .signature.dark { --glass: rgba(41, 30, 24, .97); --glass-strong: rgba(48, 36, 29, .98); --well: rgba(255, 255, 255, .06); }
+  .dark, .glass.dark, .signature.dark { --glass: rgba(19, 33, 58, .97); --glass-strong: rgba(26, 42, 70, .98); --well: rgba(255, 255, 255, .06); }
   .tv, .vacuum, .dishwasher, .printer, .network, .energy, .tesla, .weather, .camera, ha-card.coffee { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-contrast: more) {
   .light, .glass.light, .signature.light { --glass: rgba(255, 255, 255, .95); --glass-strong: #fff; --muted: #2a313b; --rim-low: rgba(18, 22, 29, .38); }
-  .dark, .glass.dark, .signature.dark { --glass: rgba(30, 22, 18, .96); --glass-strong: rgba(38, 28, 23, .98); --muted: #ece2d8; --rim-low: rgba(255, 255, 255, .5); }
+  .dark, .glass.dark, .signature.dark { --glass: rgba(14, 25, 44, .96); --glass-strong: rgba(19, 33, 58, .98); --muted: #EAE4D9; --rim-low: rgba(255, 255, 255, .5); }
 }

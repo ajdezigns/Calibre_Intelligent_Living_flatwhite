@@ -13,13 +13,13 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   isolation: isolate;
   min-height: calc(100dvh - 56px);
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   padding: 28px 32px 28px 22px;
   color: var(--fg);
   --ha-card-border-width: 0;
 }
-.backdrop { position: absolute; inset: 0; z-index: -1; background: #8d8a86; }
+.backdrop { position: absolute; inset: 0; z-index: -1; background: #0B1526; }
 .backdrop-view { position: sticky; top: 0; height: min(100dvh, 100%); overflow: hidden; }
 .backdrop-view > * { position: absolute; inset: 0; opacity: 0; }
 .home.bd-sky .bd-sky-layer, .home.bd-stone .bd-stone-layer, .home.bd-coffee .bd-coffee-layer { opacity: 1; }
@@ -31,13 +31,13 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
     radial-gradient(56% 60% at 8% 96%, var(--c4) 0%, transparent 70%),
     var(--c0);
 }
-.bd-stone-layer { background: radial-gradient(90% 70% at 30% 0%, #f4f1ec 0%, transparent 60%), radial-gradient(80% 80% at 100% 100%, #a39d94 0%, transparent 70%), linear-gradient(160deg, #dcd7cf, #b9b3aa); }
-.dark .bd-stone-layer { background: radial-gradient(90% 70% at 30% 0%, #4d443d 0%, transparent 60%), radial-gradient(80% 80% at 100% 100%, #110d0b 0%, transparent 70%), linear-gradient(160deg, #2e2824, #191512); }
-/* Coffee: latte by day, espresso with a crema glow by night. */
-.bd-coffee-layer { background: radial-gradient(75% 60% at 18% 0%, #fbf1e4 0%, transparent 62%), radial-gradient(60% 55% at 92% 100%, #b98a62 0%, transparent 70%), linear-gradient(165deg, #e6d3bc, #c9a585); }
-.dark .bd-coffee-layer { background: radial-gradient(70% 55% at 20% 0%, rgba(201, 142, 84, .42) 0%, transparent 62%), radial-gradient(65% 60% at 95% 100%, #4a2a1b 0%, transparent 70%), radial-gradient(50% 45% at 70% 35%, rgba(120, 70, 40, .35) 0%, transparent 70%), linear-gradient(165deg, #2d1e16, #130c08); }
+.bd-stone-layer { background: radial-gradient(90% 70% at 30% 0%, #fbf7ef 0%, transparent 60%), radial-gradient(80% 80% at 100% 100%, #b9a27a 0%, transparent 70%), linear-gradient(160deg, #ece4d6, #cdbfa8); }
+.dark .bd-stone-layer { background: radial-gradient(90% 70% at 30% 0%, #26385A 0%, transparent 60%), radial-gradient(80% 80% at 100% 100%, #04070D 0%, transparent 70%), linear-gradient(160deg, #13213A, #0B1526); }
+/* Gold: Calibre cream by day, navy with a gold glow by night. */
+.bd-coffee-layer { background: radial-gradient(75% 60% at 18% 0%, #fbf5ea 0%, transparent 62%), radial-gradient(60% 55% at 92% 100%, #C5A059 0%, transparent 70%), linear-gradient(165deg, #e9dfcc, #cdb184); }
+.dark .bd-coffee-layer { background: radial-gradient(70% 55% at 20% 0%, rgba(197, 160, 89, .34) 0%, transparent 62%), radial-gradient(65% 60% at 95% 100%, #0B1526 0%, transparent 70%), radial-gradient(50% 45% at 70% 35%, rgba(34, 50, 79, .6) 0%, transparent 70%), linear-gradient(165deg, #1B2B48, #070C17); }
 .scrim { opacity: 1 !important; background: linear-gradient(180deg, rgba(250, 248, 244, .34) 0%, rgba(250, 248, 244, .08) 34%, rgba(250, 248, 244, 0) 100%); }
-.dark .scrim { background: linear-gradient(180deg, rgba(14, 9, 6, .5) 0%, rgba(14, 9, 6, .28) 40%, rgba(14, 9, 6, .38) 100%); }
+.dark .scrim { background: linear-gradient(180deg, rgba(5, 10, 20, .5) 0%, rgba(5, 10, 20, .28) 40%, rgba(5, 10, 20, .38) 100%); }
 
 /* ---------- Shared glass for shell elements (same recipe as glass.css) ---------- */
 .rail, .dock, .media-card, .rooms-card, .light-tile, .glance, .empty-room, .weather-compact {
@@ -89,10 +89,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 }
 .swatch.selected { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5), 0 0 0 2.5px var(--glass-strong), 0 0 0 4.5px var(--fg); }
 .swatch-sky { background: radial-gradient(70% 70% at 20% 20%, #9be7ff, transparent 70%), radial-gradient(70% 70% at 90% 90%, #ff8fb1, transparent 70%), #7b5cff; }
-.swatch-stone { background: linear-gradient(160deg, #e7e3dc, #a8a299); }
-.dark .swatch-stone { background: linear-gradient(160deg, #5a514a, #1f1a16); }
-.swatch-coffee { background: radial-gradient(70% 70% at 30% 20%, #fbf1e4, transparent 70%), linear-gradient(160deg, #d8bfa2, #a87d58); }
-.dark .swatch-coffee { background: radial-gradient(70% 70% at 30% 20%, rgba(214, 156, 96, .8), transparent 70%), linear-gradient(160deg, #4a2f20, #160d09); }
+.swatch-stone { background: linear-gradient(160deg, #ece4d6, #b9a27a); }
+.dark .swatch-stone { background: linear-gradient(160deg, #26385A, #0B1526); }
+.swatch-coffee { background: radial-gradient(70% 70% at 30% 20%, #fbf5ea, transparent 70%), linear-gradient(160deg, #d9c39a, #a8823d); }
+.dark .swatch-coffee { background: radial-gradient(70% 70% at 30% 20%, rgba(197, 160, 89, .85), transparent 70%), linear-gradient(160deg, #1B2B48, #070C17); }
 
 /* ---------- Main and header ---------- */
 main { min-width: 0; width: 100%; max-width: 1480px; display: flex; flex-direction: column; container-type: inline-size; }
@@ -203,8 +203,8 @@ h2 { font-size: 20px; letter-spacing: -.022em; font-weight: 650; margin: 0; }
 .brightness input { width: 100%; min-width: 0; --fill: var(--track); }
 .level { display: none; }
 .plug-caption { font-size: 12px; color: var(--muted); padding-top: 14px; margin-top: auto; }
-.light-tile.on { background: linear-gradient(165deg, rgba(255, 200, 120, .5) 0%, rgba(255, 200, 120, .12) 58%, transparent 100%), var(--glass-strong); }
-.dark .light-tile.on { background: linear-gradient(165deg, rgba(255, 178, 80, .34) 0%, rgba(255, 178, 80, .08) 58%, transparent 100%), var(--glass-strong); }
+.light-tile.on { background: linear-gradient(165deg, rgba(197, 160, 89, .5) 0%, rgba(197, 160, 89, .14) 58%, transparent 100%), var(--glass-strong); }
+.dark .light-tile.on { background: linear-gradient(165deg, rgba(197, 160, 89, .36) 0%, rgba(197, 160, 89, .08) 58%, transparent 100%), var(--glass-strong); }
 .light-tile.on .power-toggle { background: var(--active); color: var(--active-fg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 0 0 1px rgba(255, 255, 255, .2), 0 10px 26px -6px var(--glow); }
 .light-tile.on .brightness input { --fill: var(--active); }
 .light-tile.on {
@@ -462,8 +462,8 @@ main > :has(+ .dock) { margin-bottom: 30px; }
 .activity-detail { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .activity-control { -webkit-appearance: none; appearance: none; width: 42px; height: 42px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--well); color: var(--fg); box-shadow: inset 0 0 0 1px var(--rim-low); margin-right: 2px; }
 @media (hover: hover) { .activity-control:hover { background: var(--well-hover); } }
-.tone-amber { --tone: #ff9f0a; } .tone-blue { --tone: #0a84ff; } .tone-teal { --tone: #30b0c7; } .tone-green { --tone: #30d158; }
-.tone-red { --tone: #ff453a; } .tone-indigo { --tone: #5e5ce6; } .tone-crema { --tone: #b9814a; } .tone-media { --tone: rgba(0, 0, 0, .3); }
+.tone-amber { --tone: #C5A059; } .tone-blue { --tone: #0a84ff; } .tone-teal { --tone: #30b0c7; } .tone-green { --tone: #30d158; }
+.tone-red { --tone: #ff453a; } .tone-indigo { --tone: #5e5ce6; } .tone-crema { --tone: #C5A059; } .tone-media { --tone: rgba(0, 0, 0, .3); }
 
 /* ---------- Rooms overview ---------- */
 .rooms-card { border-radius: 34px; padding: 22px 16px 14px 22px; display: flex; flex-direction: column; min-width: 0; }
@@ -533,8 +533,8 @@ main > :has(+ .dock) { margin-bottom: 30px; }
 /* Door sensor on a light tile (e.g. a wardrobe whose light follows its door). */
 .door-chip { align-self: flex-start; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
 .door-chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55; }
-.door-chip.open { color: #c46f00; }
-.door-chip.open::before { background: #ff9f0a; opacity: 1; box-shadow: 0 0 0 3px rgba(255, 159, 10, .2); }
+.door-chip.open { color: #9C7A3C; }
+.door-chip.open::before { background: #C5A059; opacity: 1; box-shadow: 0 0 0 3px rgba(197, 160, 89, .2); }
 /* Lights grouped by room (lights_grouping: room). */
 .lights-section.grouped .light-group + .light-group { margin-top: 22px; }
 .light-group-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 6px 10px; }
@@ -543,3 +543,6 @@ main > :has(+ .dock) { margin-bottom: 30px; }
 
 .card-room input[type=checkbox] { width:20px; height:20px; margin:6px; accent-color:var(--primary); }
 .card-grouping { min-height:44px; }
+
+/* Calibre Intelligent Living: no side menu. Light/dark follows Home Assistant; delete this rule to bring the menu back. */
+.rail { display: none !important; }
