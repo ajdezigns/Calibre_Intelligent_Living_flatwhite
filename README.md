@@ -9,6 +9,11 @@
   Frosted panels lit by one moving light, round glass controls, and real photos of your own devices.
 </p>
 
+> **Calibre Intelligent Living edition.** This fork of [flatwhiteflow/flatwhite-ha](https://github.com/flatwhiteflow/flatwhite-ha) keeps Flatwhite's glass, light and layout, recoloured to the Calibre Intelligent Living palette:
+> navy `#0B1526` / `#13213A` glass in dark mode, cream `#EAE4D9` text, slate `#9AA3B5` secondary text and gold `#C5A059` accents (lit lights, "lights on", room counts, focus).
+> Light mode uses warm cream glass with navy text and gold accents.
+> The side menu (light/dark toggle, backdrops, Customise) is hidden, so light and dark follow Home Assistant; delete the last rule in `src/home.css` to bring it back.
+
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/flatwhiteflow/flatwhite-ha?style=flat&label=release&labelColor=3a2f27&color=b9814a" alt="Latest release"></a>
   <a href="https://www.npmjs.com/package/flatwhite-ha"><img src="https://img.shields.io/npm/v/flatwhite-ha?style=flat&label=npm&labelColor=3a2f27&color=b9814a" alt="flatwhite-ha on npm"></a>
