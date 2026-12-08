@@ -544,5 +544,10 @@ main > :has(+ .dock) { margin-bottom: 30px; }
 .card-room input[type=checkbox] { width:20px; height:20px; margin:6px; accent-color:var(--primary); }
 .card-grouping { min-height:44px; }
 
+/* The room bar scrolls sideways; its rim and specular overlays are absolutely positioned, so they would scroll
+   with the room names and leave a stray outline mid-bar. Draw its edge with fixed box-shadows instead. */
+.dock::before, .dock::after { display: none; }
+.dock { box-shadow: inset 0 0 0 1px var(--rim-low), inset 0 1px 0 var(--rim-soft), inset 0 0 22px var(--thick), 0 3px 8px -2px var(--contact), 0 26px 60px -16px var(--drop); }
+
 /* Calibre Intelligent Living: no side menu. Light/dark follows Home Assistant; delete this rule to bring the menu back. */
 .rail { display: none !important; }
