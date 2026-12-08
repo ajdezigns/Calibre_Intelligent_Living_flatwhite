@@ -44,15 +44,17 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/flatwhite-home.js --clobber
           else
-            # A version with a "-" (1.5.0-beta.2) is a pre-release: HACS only offers it with "Show beta versions" on.
-            PRE=""; case "$TAG" in *-*) PRE="--prerelease";; esac
+            # A -beta, -rc or -alpha version (1.5.0-beta.2) is a pre-release: HACS only offers it with "Show beta versions" on. Other suffixes (1.5.0-calibre.1) are full releases.
+            PRE=""; case "$TAG" in *-beta*|*-rc*|*-alpha*) PRE="--prerelease";; esac
             gh release create "$TAG" dist/flatwhite-home.js --title "Flatwhite ${TAG#v}" --generate-notes $PRE
           fi
       - uses: actions/setup-node@v4
+        if: github.repository == 'flatwhiteflow/flatwhite-ha'
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - name: Publish to npm
+        if: github.repository == 'flatwhiteflow/flatwhite-ha'
         # npm trusted publishing (OIDC) for flatwhite-ha → this workflow; an NPM_TOKEN secret is only a fallback.
         # Pre-releases go under the "next" dist-tag, so `latest` (and jsDelivr's @1) stay on the last stable release.
         env:
