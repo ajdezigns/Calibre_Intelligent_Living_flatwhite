@@ -7,7 +7,11 @@ import glass from './glass.css' with { type: 'text' };
  * (so a warm day visibly sits to the right of a cold one). Forecasts come from
  * weather.get_forecasts and refresh every 30 minutes or when the entity updates.
  */
-export interface WeatherConfig { type?: string; entity: string; name?: string; }
+export interface WeatherConfig {
+  type?: string; entity: string; name?: string;
+  /** `header`: the Calibre clock-and-weather panel for the top of the overview (time, now, and a five-day strip). */
+  layout?: 'header';
+}
 
 interface Forecast { datetime: string; condition?: string; temperature?: number; templow?: number; precipitation?: number; wind_speed?: number; }
 
@@ -91,8 +95,18 @@ export class FlatwhiteWeatherCard extends HTMLElement {
   }
   set hass(value: Hass) { this.data = value; this.update(); }
   get hass() { return this.data as Hass; }
-  connectedCallback() { this.build(); this.observeHours(); this.update(); if (!this.timer) this.timer = setInterval(() => { this.fetchedAt = 0; this.update(); }, 30 * 60000); }
-  disconnectedCallback() { this.hoursObserver?.disconnect(); this.hoursObserver = undefined; if (this.timer) clearInterval(this.timer); this.timer = undefined; }
+  connectedCallback() {
+    this.build(); this.observeHours(); this.update();
+    if (!this.timer) this.timer = setInterval(() => { this.fetchedAt = 0; this.update(); }, 30 * 60000);
+    if (this.header && !this.tick) this.tick = setInterval(() => this.renderClock(), 15000);
+  }
+  disconnectedCallback() {
+    this.hoursObserver?.disconnect(); this.hoursObserver = undefined;
+    if (this.timer) clearInterval(this.timer); this.timer = undefined;
+    if (this.tick) clearInterval(this.tick); this.tick = undefined;
+  }
+  private tick?: ReturnType<typeof setInterval>;
+  private get header() { return this.config.layout === 'header'; }
   getCardSize() { return 5; }
 
   private get entity(): Entity | undefined { return this.data?.states[this.config.entity]; }
@@ -110,6 +124,7 @@ export class FlatwhiteWeatherCard extends HTMLElement {
     if (this.nodes.card || !this.config.entity) return;
     const style = el('style');
     style.textContent = css + glass;
+    if (this.header) { this.buildHeader(style); return; }
     const card = el('article', 'weather light');
     this.nodes.card = card;
 
@@ -141,6 +156,55 @@ export class FlatwhiteWeatherCard extends HTMLElement {
     this.applyAppearance();
   }
 
+  /** The clock-and-weather panel: the time and now on one line, the facts, then the next five days. */
+  private buildHeader(style: HTMLStyleElement) {
+    const card = el('article', 'weather hero light');
+    this.nodes.card = card;
+    this.nodes.clock = el('div', 'clock');
+    const now = el('button', 'now');
+    now.type = 'button';
+    now.setAttribute('aria-label', 'Open weather details');
+    now.addEventListener('click', () => moreInfo(this, this.config.entity));
+    this.nodes.glyph = el('span', 'glyph');
+    const reading = el('div', 'reading');
+    this.nodes.temp = el('span', 'temp');
+    this.nodes.cond = el('span', 'cond');
+    this.nodes.range = el('span', 'range');
+    reading.append(this.nodes.temp, this.nodes.cond, this.nodes.range);
+    now.append(this.nodes.glyph, reading);
+    const top = el('div', 'hero-top');
+    top.append(this.nodes.clock, now);
+    this.nodes.facts = el('div', 'facts');
+    this.nodes.days = el('div', 'strip');
+    this.nodes.days.setAttribute('aria-label', 'Next days');
+    card.append(top, this.nodes.facts, this.nodes.days);
+    this.root.replaceChildren(style, card);
+    this.applyAppearance();
+    this.renderClock();
+  }
+
+  private renderClock() {
+    if (!this.nodes.clock) return;
+    setText(this.nodes.clock, new Intl.DateTimeFormat(this.locale, { hour: '2-digit', minute: '2-digit' }).format(new Date()));
+  }
+
+  private renderStrip(days: Forecast[]) {
+    const n = this.nodes;
+    const dayFmt = new Intl.DateTimeFormat(this.locale, { weekday: 'short' });
+    setChildren(n.days, JSON.stringify([this.locale, days]), () => days.map((d, i) => {
+      const when = new Date(d.datetime);
+      const cell = el('div', 'sday');
+      const l = this.look(d.condition, new Date(new Date(d.datetime).setHours(12)));
+      const g = el('span', 'dglyph'); g.style.setProperty('--tint', l.tint); g.append(icon(l.glyph));
+      const rain = (d.precipitation ?? 0) >= 0.5 ? `${Math.round(d.precipitation ?? 0)} mm` : '';
+      const temps = el('span', 'stemps');
+      temps.append(el('span', 'dhigh', `${Math.round(d.temperature ?? 0)}°`), el('span', 'dlow', `${Math.round(d.templow ?? d.temperature ?? 0)}°`));
+      cell.append(el('span', 'dname', i === 0 ? 'Today' : dayFmt.format(when)), g, temps, el('span', 'drain', rain));
+      return cell;
+    }));
+    n.days.hidden = !days.length;
+  }
+
   private async fetchForecasts() {
     const e = this.entity;
     if (!e || !this.data?.callWS) return;
@@ -154,7 +218,7 @@ export class FlatwhiteWeatherCard extends HTMLElement {
         return (r?.response?.[this.config.entity]?.forecast ?? []) as Forecast[];
       } catch { return []; }
     };
-    [this.daily, this.hourly] = await Promise.all([get('daily'), get('hourly')]);
+    [this.daily, this.hourly] = await Promise.all([get('daily'), this.header ? Promise.resolve([]) : get('hourly')]);
     this.render();
   }
 
@@ -201,6 +265,13 @@ export class FlatwhiteWeatherCard extends HTMLElement {
       if (Number.isFinite(Number(a.uv_index))) { const f = el('span', 'fact'); f.append(icon('mdi:sun-wireless-outline'), el('span', '', `UV ${Math.round(Number(a.uv_index))}`)); f.title = 'UV index'; facts.push(f); }
       return facts;
     });
+
+    if (this.header) {
+      this.renderClock();
+      this.renderStrip(this.daily.slice(0, 5));
+      setAttr(n.card, 'aria-label', `Weather: ${n.temp.textContent}${unit.replace('°', '')}, ${n.cond.textContent}`);
+      return;
+    }
 
     // Hours: now plus the next 9.
     const hourFmt = new Intl.DateTimeFormat(this.locale, { hour: '2-digit' });
