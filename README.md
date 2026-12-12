@@ -13,6 +13,7 @@
 > navy `#0B1526` / `#13213A` glass in dark mode, cream `#EAE4D9` text, slate `#9AA3B5` secondary text and gold `#C5A059` accents (lit lights, "lights on", room counts, focus).
 > Light mode uses warm cream glass with navy text and gold accents.
 > The side menu (light/dark toggle, backdrops, Customise) is hidden, so light and dark follow Home Assistant; delete the last rule in `src/home.css` to bring it back.
+> Set `weather_layout: header` to merge the clock and the weather into one panel in the top-right of the overview (time, now, wind / humidity / UV and the next five days); the full weather card then leaves the overview. Room pages keep the plain clock.
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/flatwhiteflow/flatwhite-ha?style=flat&label=release&labelColor=3a2f27&color=b9814a" alt="Latest release"></a>
@@ -218,6 +219,7 @@ exclude:                        # entities or areas to leave out of what it find
 # discover: false               # turn finding things off and use only what's written here
 name: Alex                      # greeting; defaults to your HA user's first name
 weather: weather.forecast_home
+# weather_layout: header        # Calibre: clock and weather in one panel at the top of the overview
 coffee:
   entity: switch.my_linea_micra   # the machine's main switch
 rooms:                          # ids are your area ids, so lights it finds land in the right room

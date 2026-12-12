@@ -551,3 +551,16 @@ main > :has(+ .dock) { margin-bottom: 30px; }
 
 /* Calibre Intelligent Living: no side menu. Light/dark follows Home Assistant; delete this rule to bring the menu back. */
 .rail { display: none !important; }
+
+/* ---------- Calibre: clock-and-weather panel (weather_layout: header) ---------- */
+/* The panel takes the top-right corner beside the greeting and the live activities; the bento runs full width below. */
+main.weather-in-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); column-gap: 24px; align-content: start; }
+main.weather-in-header > * { grid-column: 1 / -1; min-width: 0; }
+main.weather-in-header > .page-header { grid-column: 1; grid-row: 1; }
+main.weather-in-header > .activities { grid-column: 1; grid-row: 2; }
+main.weather-in-header > .hero-weather { grid-column: 2; grid-row: 1 / span 2; align-self: start; width: clamp(360px, 34vw, 500px); margin: 4px 4px 24px; }
+main.weather-in-header .header-right { display: none; }
+@container (max-width: 860px) {
+  main.weather-in-header > .hero-weather, main.weather-in-header > .page-header, main.weather-in-header > .activities { grid-column: 1 / -1; grid-row: auto; }
+  main.weather-in-header > .hero-weather { width: auto; margin: 0 4px 22px; }
+}
